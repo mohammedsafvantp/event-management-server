@@ -3,7 +3,7 @@ const eventdetails=require('../model/eventmodel')
 exports.addEventController=async(req,res)=>{
     console.log("inside addeventcontroller");
 
-    const { eventname,participantlimit,eventdate,eventlocation,  price, description}=req.body
+    const { eventname,eventdate,eventlocation,  price, description}=req.body
 
     const eventImg =req.file.filename
 
@@ -14,7 +14,7 @@ exports.addEventController=async(req,res)=>{
 
         }
         else{
-            const result=new eventdetails({eventname,participantlimit,eventdate,eventlocation, price,description,eventImg})
+            const result=new eventdetails({eventname,eventdate,eventlocation, price,description,eventImg})
             await result.save()
             res.status(200).json(result)
         }
@@ -71,8 +71,8 @@ catch(err){
 exports.updateEventController = async (req, res) => {
     const { id } = req.params
     console.log(id);
-    // console.log(req.body);
- const {  eventname,participantlimit,eventdate,eventlocation, price,description,eventImg } = req.body
+    console.log(req.body);
+ const {  eventname,eventdate,eventlocation, price,description,eventImg } = req.body
 
     const uploadedImg = req.file ? req.file.filename : eventImg
     try {
@@ -80,7 +80,7 @@ exports.updateEventController = async (req, res) => {
    
 
         if (existingEvent) {
-            const result = await eventdetails.findByIdAndUpdate({id:id }, { eventname,participantlimit,eventdate,eventlocation,  price, description,eventImg:uploadedImg }, { new: true })
+            const result = await eventdetails.findOneAndUpdate({id:id }, { eventname,eventdate,eventlocation,  price, description,eventImg:uploadedImg }, { new: true })
             console.log(result);
 
             if (result) {

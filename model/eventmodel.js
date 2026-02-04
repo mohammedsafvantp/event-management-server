@@ -6,11 +6,11 @@ const eventSchema=new mongoose.Schema({
         type:String,
         required:true,
     },
-    participantlimit:{
-         type:Number,
-         required:true,
+    // participantlimit:{
+    //      type:Number,
+    //      required:true,
         
-    },
+    // },
     eventdate:{
         type:Date,
         required:true,

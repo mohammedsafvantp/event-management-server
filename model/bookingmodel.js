@@ -18,7 +18,11 @@ const bookingSchema=new mongoose.Schema({
     address:{
         type:String,
         required:true
-    }
+    },
+   
+
+   
+  
 })
 const bookingdetails=mongoose.model("bookingdetails",bookingSchema)
 module.exports=bookingdetails

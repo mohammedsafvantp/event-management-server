@@ -1,31 +1,34 @@
 const tickets=require('../model/ticketmodel')
+const bookingdetails=require('../model/bookingmodel')
 
-exports.addticketController=async(req,res)=>{
-    console.log("inside ticket eventcontroller");
+exports.addTicketController=async(req,res)=>{
+    console.log("add ticketcontroller");
 
-    const {ticketid,ticketname,venue,organizername,orgnizerphone, attendeesname,attendeesphone}=req.Body
 
-    try{
-         const existingTicket =await tickets.findOne({ticketid})
-
-        if(existingTicket){
-           
-
-        }
-        else{
-             
-            const result=new tickets({ticketid,ticketname,venue,organizername,orgnizerphone, attendeesname,attendeesphone})
-            await result.save()
-            res.status(200).json(result)
+     const{bookingname,venue,organizername,orgnizerphone}=req.body
+    console.log(req.body);
     
+    
+    try{
 
-        }
+        const existingBooking =await bookingdetails.findOne({bookingname})
+
+    if(existingBooking){
+        
+    }
+    else{
+          const result = new tickets({ bookingname,venue,organizername,orgnizerphone})
+            result.save()
+            res.status(200).json(result)
+
+    }
 
     }
     catch(err){
-       res.status(406).json(err)
+        res.status(406).json(err)
         
 
     }
+
     
 }

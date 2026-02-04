@@ -2,15 +2,7 @@ const mongoose=require('mongoose')
 
 const ticketSchema=new mongoose.Schema({
 
-    ticketid:{
-        type:String,
-        required:true,
-        unique:true
-    },
-    ticketname:{
-      type:String,
-      required:true,
-    },
+   
     venue:{
         type:String,
         required:true,
@@ -24,15 +16,12 @@ const ticketSchema=new mongoose.Schema({
         type:Number,
         required:true
     },
-    attendeesname:{
+
+    bookingname:{
         type:String,
         required:true,
-
     },
-    attendeesphone:{
-        type:Number,
-        required:true
-    }
+  
 })
 
 const tickets=mongoose.model("tickets",ticketSchema)

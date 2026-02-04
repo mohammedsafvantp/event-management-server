@@ -1,5 +1,6 @@
 const bookingdetails=require('../model/bookingmodel')
 
+
 exports.addBookingController=async(req,res)=>{
     console.log("inside addbookingcontoller");
 

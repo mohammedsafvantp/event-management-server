@@ -4,6 +4,7 @@ const adminController=require('../controller/adminController');
 const multerMiddleWare = require('../middilewares/multerMiddileware');
 const jwtMiddileware = require('../middilewares/jwtMiddileware');
 const bookingController=require('../controller/bookingController')
+const ticketController=require('../controller/ticketController')
 
 const router=express.Router()
 
@@ -26,5 +27,8 @@ router.post('/add-booking',bookingController.addBookingController)
 router.get('/get-register',adminController.getRegisterController)
 
 router.get('/get-booking',bookingController.getBookingDetailController)
+
+router.post('/add-ticket',jwtMiddileware,ticketController.addTicketController)
+
 
 module.exports=router;
